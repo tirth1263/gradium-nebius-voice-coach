@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PitchLoop Voice Coach</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Gradium + Nebius + LangChain</p>
+          <h1>PitchLoop Voice Coach</h1>
+          <p class="lede">
+            A conversational practice loop for sharper pitches, demos, sales answers, and interviews.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/tirth1263/gradium-nebius-voice-coach">View repository</a>
+            <a class="button secondary" href="#demo">Try preview</a>
+          </div>
+        </div>
+        <div class="signal-board" aria-label="PitchLoop voice agent architecture">
+          <div class="signal-top">
+            <span>STT</span>
+            <span>Coach</span>
+            <span>TTS</span>
+          </div>
+          <canvas id="signalCanvas" width="900" height="360"></canvas>
+        </div>
+      </section>
+
+      <section id="demo" class="demo-band">
+        <div class="section-heading">
+          <p class="eyebrow">Browser preview</p>
+          <h2>Coach a pitch answer</h2>
+        </div>
+        <div class="demo-grid">
+          <form id="coachForm" class="practice-panel">
+            <label>
+              Scenario
+              <input id="scenario" value="startup pitch" />
+            </label>
+            <label>
+              Audience
+              <input id="audience" value="seed investors" />
+            </label>
+            <label>
+              Goal
+              <input id="goal" value="earn a second meeting" />
+            </label>
+            <label class="answer-label">
+              Answer
+              <textarea id="answer">We help small clinics reduce missed appointments by using voice reminders that feel natural and can handle quick rescheduling. In our pilot, one clinic recovered 18 hours of staff time in a month. We are raising a seed round to expand into ten more clinics.</textarea>
+            </label>
+            <button class="button primary" type="submit">Score answer</button>
+          </form>
+
+          <section class="result-panel">
+            <div class="score-row">
+              <div>
+                <p class="eyebrow">Score</p>
+                <strong id="score">8</strong><span>/10</span>
+              </div>
+              <p id="summary">Specific, credible, and close to investor-ready.</p>
+            </div>
+            <div>
+              <p class="eyebrow">Feedback</p>
+              <p id="feedback">This answer names a clear customer, a measurable result, and a credible next step. Tighten the opening so the pain is unmistakable before the solution appears.</p>
+            </div>
+            <div>
+              <p class="eyebrow">Sharper rewrite</p>
+              <p id="rewrite">Small clinics lose staff hours and revenue when patients miss appointments. PitchLoop-style voice reminders recover time by handling reminders and rescheduling naturally. A pilot saved 18 staff hours in one month, and the next milestone is expanding to ten clinics.</p>
+            </div>
+            <div>
+              <p class="eyebrow">Next question</p>
+              <p id="nextQuestion">What evidence would make this feel urgent to the next investor you speak with?</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="architecture">
+        <div class="section-heading">
+          <p class="eyebrow">System</p>
+          <h2>Built for short conversational loops</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <h3>Record</h3>
+            <p>The FastAPI UI records a browser WAV answer and sends it to the backend.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Transcribe</h3>
+            <p>Gradium STT turns the answer into text for coaching.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Coach</h3>
+            <p>LangChain sends the transcript, scenario, audience, and goal to Nebius.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Speak</h3>
+            <p>Gradium TTS returns spoken feedback and the next prompt.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

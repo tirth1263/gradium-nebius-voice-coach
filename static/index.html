@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PitchLoop Voice Coach</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PitchLoop</p>
+            <h1>Voice Coach</h1>
+          </div>
+          <div class="status-pill" id="status">Ready</div>
+        </header>
+
+        <section class="coach-panel">
+          <div class="prompt-row">
+            <p class="label">Coach prompt</p>
+            <p id="coachPrompt">Tell me what you are building and why this audience should care now.</p>
+          </div>
+
+          <canvas id="waveform" width="900" height="180" aria-label="Recording waveform"></canvas>
+
+          <div class="controls">
+            <button id="startButton" class="primary">Start speaking</button>
+            <button id="stopButton" class="secondary" disabled>Stop and send</button>
+          </div>
+        </section>
+
+        <section class="results-grid">
+          <article class="panel">
+            <p class="label">Transcript</p>
+            <p id="transcript">Your recorded answer will appear here.</p>
+          </article>
+          <article class="panel score-panel">
+            <p class="label">Score</p>
+            <div class="score"><span id="score">--</span><small>/10</small></div>
+          </article>
+          <article class="panel wide">
+            <p class="label">Feedback</p>
+            <p id="feedback">The coach response will show up after your first turn.</p>
+          </article>
+          <article class="panel wide">
+            <p class="label">Sharper rewrite</p>
+            <p id="rewrite">A tighter version of your answer will appear here.</p>
+          </article>
+        </section>
+      </section>
+
+      <aside class="side-panel">
+        <div class="brand-lockup">
+          <div class="mark">PL</div>
+          <div>
+            <strong>Practice loop</strong>
+            <span>Gradium + Nebius</span>
+          </div>
+        </div>
+
+        <label>
+          Scenario
+          <input id="scenario" value="startup pitch" />
+        </label>
+        <label>
+          Audience
+          <input id="audience" value="seed investors" />
+        </label>
+        <label>
+          Goal
+          <input id="goal" value="earn a second meeting" />
+        </label>
+
+        <div class="next-card">
+          <p class="label">Next question</p>
+          <p id="nextQuestion">What problem are you solving, for whom, and why is now the right time?</p>
+        </div>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
